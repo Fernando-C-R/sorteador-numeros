@@ -9,24 +9,30 @@ function sortear() {
     for(let i = 0; i < quantidade; i++) {
         numero = obterNumeroAleatorio(de, ate);
 
+        if (de >= ate) {
+            alert('Do número não pode ser maior que Até o número, por favor tente novamente.');
+            reiniciar();
+            return;
+        }
         while (sorteados.includes(numero)) {
             numero = obterNumeroAleatorio(de, ate);
-        }
+            
+            if (quantidade > (ate - de)) {
+                alert('Quantidade superior ao intervalo, tente novamente.');
+                reiniciar();
+                return;
+            }
+    }
 
         sorteados.push(numero);
         sorteados.sort((a, b) => a - b);
+
     }
 
     let resultado = document.getElementById('resultado');
     resultado.innerHTML = `<label class="texto__paragrafo">Números sorteados: ${sorteados} </label>`;
     alterarStatusBotao();
 
-    
-    if (de >= ate) {
-        reiniciar();
-        alert('Do número não pode ser maior que Até o número, por favor tente novamente.');
-        return;
-    }
 }
 
 function obterNumeroAleatorio(min, max) {
